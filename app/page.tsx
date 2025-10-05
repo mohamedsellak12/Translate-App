@@ -169,7 +169,7 @@ const placeholderTextArea: Record<string, string> = {
         {/* Textarea */}
         <textarea
           value={text}
-          onInput={(e: any) => setText(e.target.value)}
+         onInput={(e) => setText((e.target as HTMLTextAreaElement).value)}
           placeholder={placeholderTextArea[source]}
           className={`flex-1 h-48 p-3 border  rounded resize-none transition-colors ${
             dark
