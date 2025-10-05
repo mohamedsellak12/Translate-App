@@ -116,87 +116,111 @@ const placeholderTextArea: Record<string, string> = {
           {dark ? <Sun size={22} /> : <Moon size={22} />}
         </button>
       </div>
-
-      {/* Sélecteurs langues + swap */}
-      <div className="flex flex-wrap items-center gap-4 mb-6">
-        <select
-          value={source}
-          onChange={(e) => setSource(e.target.value)}
-         className={`p-2 border rounded transition-colors
+{/* Sélecteurs langues + swap */}
+<div className="flex flex-wrap items-center justify-center gap-3 mb-6">
+  <select
+    value={source}
+    onChange={(e) => setSource(e.target.value)}
+    className={`p-2 w-28 sm:w-40 md:w-48 border rounded transition-colors text-sm sm:text-base
       ${dark
         ? "bg-gray-800 border-gray-700 text-gray-100"
         : "bg-white border-gray-300 text-gray-900"
       }`}
+  >
+    {langues
+      .filter((l) => l.code !== target)
+      .map((l) => (
+        <option
+          key={l.code}
+          value={l.code}
+          className="w-24 xs:w-28 sm:w-40 md:w-48"
         >
-         {langues
-    .filter((l) => l.code !== target) // on enlève la langue target
-    .map((l) => (
-      <option key={l.code} value={l.code}>
-        {l.lib}
-      </option>
-    ))}
-        </select>
+          {l.lib}
+        </option>
+      ))}
+  </select>
 
-        <button
-          onClick={swapLanguages}
-          className="p-2 rounded bg-blue-500 text-white hover:bg-blue-600 transition"
-          title="Inverser les langues"
-        >
-          <ArrowLeftRight size={18} />
-        </button>
+  <button
+    onClick={swapLanguages}
+    className="p-2 rounded bg-blue-500 text-white hover:bg-blue-600 transition"
+    title="Inverser les langues"
+  >
+    <ArrowLeftRight size={18} />
+  </button>
 
-        <select
-          value={target}
-          onChange={(e) => setTarget(e.target.value)}
-          className={`p-2 border rounded transition-colors
+  <select
+    value={target}
+    onChange={(e) => setTarget(e.target.value)}
+    className={`p-2 w-28 sm:w-40 md:w-48 border rounded transition-colors text-sm sm:text-base
       ${dark
         ? "bg-gray-800 border-gray-700 text-gray-100"
         : "bg-white border-gray-300 text-gray-900"
       }`}
+  >
+    {langues
+      .filter((l) => l.code !== source)
+      .map((l) => (
+        <option
+          key={l.code}
+          value={l.code}
+          className="w-24 xs:w-28 sm:w-40 md:w-48"
         >
-        {langues
-    .filter((l) => l.code !== source) // on enlève la langue source
-    .map((l) => (
-      <option key={l.code} value={l.code}>
-        {l.lib}
-      </option>
-    ))}
-        </select>
-      </div>
+          {l.lib}
+        </option>
+      ))}
+  </select>
+</div>
 
-      {/* 🧠 Zone de texte + résultat côte à côte en grand écran */}
-      <div className="flex flex-col md:flex-row gap-6 w-full max-w-5xl">
-        {/* Textarea */}
-        <textarea
-          value={text}
-         onInput={(e) => setText((e.target as HTMLTextAreaElement).value)}
-          placeholder={placeholderTextArea[source]}
-          className={`flex-1 h-48 p-3 border  rounded resize-none transition-colors ${
-            dark
-              ? "bg-gray-800 border-gray-700 text-gray-100"
-              : "bg-white border-gray-300 text-gray-900"
-          }`}
-        />
 
-        {/* Bloc traduction */}
-        <div
-          className={`flex-1 p-4 rounded shadow transition-colors ${
-            dark
-              ? "bg-gray-800 border border-gray-700"
-              : "bg-white border border-gray-300"
-          }`}
-        >
-          {/* <h2 className="font-semibold mb-2">Traduction :</h2> */}
 
-          {loading ? (
-            <p className="text-blue-500 animate-pulse">{loadingTexts[target]}</p>
-          ) : translated ? (
-            <p>{translated}</p>
-          ) : (
-            <p className="text-gray-400 italic">{placeholderTexts[target]}</p>
-          )}
-        </div>
-      </div>
+     {/* 🧠 Zone de texte + résultat côte à côte en grand écran */}
+<div className="flex flex-col md:flex-row gap-6 w-full max-w-5xl">
+
+  {/* 📝 Zone de saisie */}
+  <div className="relative flex-1">
+    <textarea
+      value={text}
+      onInput={(e) => setText((e.target as HTMLTextAreaElement).value)}
+      placeholder={placeholderTextArea[source]}
+      className={`w-full h-48 p-3 pr-10 border rounded resize-none transition-colors ${
+        dark
+          ? "bg-gray-800 border-gray-700 text-gray-100"
+          : "bg-white border-gray-300 text-gray-900"
+      }`}
+    />
+
+    {/* ❌ Bouton pour effacer le texte */}
+    {text && (
+      <button
+        onClick={() => setText("")}
+        className={`absolute top-3 right-3 text-lg font-bold transition-colors ${
+          dark
+            ? "text-gray-400 hover:text-red-400"
+            : "text-gray-600 hover:text-red-500"
+        }`}
+        title="Effacer le texte"
+      >
+        ×
+      </button>
+    )}
+  </div>
+
+  {/* 🌍 Bloc traduction */}
+  <div
+    className={`flex-1 p-4 rounded shadow border transition-colors ${
+      dark ? "bg-gray-800 border-gray-700" : "bg-white border-gray-300"
+    }`}
+  >
+    {loading ? (
+      <p className="text-blue-500 animate-pulse">{loadingTexts[target]}</p>
+    ) : translated ? (
+      <p>{translated}</p>
+    ) : (
+      <p className="text-gray-400 italic">{placeholderTexts[target]}</p>
+    )}
+  </div>
+</div>
+
     </div>
   );
 }
