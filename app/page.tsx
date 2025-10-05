@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
-import { Sun, Moon, ArrowLeftRight } from "lucide-react";
+import { Sun, Moon, ArrowLeftRight, Copy, Check } from "lucide-react";
 
 export default function Home() {
   const [text, setText] = useState("");
@@ -9,6 +9,13 @@ export default function Home() {
   const [target, setTarget] = useState("fr");
   const [loading, setLoading] = useState(false);
   const [dark, setDark] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handelCopy=()=>{
+    navigator.clipboard.writeText(translated)
+    setCopied(true)
+      setTimeout(() => setCopied(false), 1000);
+  }
 
  const langues = [
   { lib: "Anglais", code: "en" },
@@ -142,7 +149,7 @@ const placeholderTextArea: Record<string, string> = {
 
   <button
     onClick={swapLanguages}
-    className="p-2 rounded bg-blue-500 text-white hover:bg-blue-600 transition"
+    className="p-2 rounded bg-blue-500 text-white hover:bg-blue-600 transform transition-transform duration-300 hover:rotate-180"
     title="Inverser les langues"
   >
     <ArrowLeftRight size={18} />
@@ -193,7 +200,7 @@ const placeholderTextArea: Record<string, string> = {
     {text && (
       <button
         onClick={() => setText("")}
-        className={`absolute top-3 right-3 text-lg font-bold transition-colors ${
+        className={`absolute top-3 right-3 text-lg cursor-pointer font-bold transition-colors ${
           dark
             ? "text-gray-400 hover:text-red-400"
             : "text-gray-600 hover:text-red-500"
@@ -205,20 +212,35 @@ const placeholderTextArea: Record<string, string> = {
     )}
   </div>
 
-  {/* 🌍 Bloc traduction */}
-  <div
-    className={`flex-1 p-4 rounded shadow border transition-colors ${
-      dark ? "bg-gray-800 border-gray-700" : "bg-white border-gray-300"
-    }`}
-  >
-    {loading ? (
-      <p className="text-blue-500 animate-pulse">{loadingTexts[target]}</p>
-    ) : translated ? (
-      <p>{translated}</p>
-    ) : (
-      <p className="text-gray-400 italic">{placeholderTexts[target]}</p>
-    )}
-  </div>
+{/* 🌍 Bloc traduction */}
+<div
+  className={`relative flex-1 p-4 rounded shadow border transition-colors ${
+    dark ? "bg-gray-800 border-gray-700" : "bg-white border-gray-300"
+  }`}
+>
+  {translated && (
+    <button
+      onClick={handelCopy}
+      className={`absolute top-2 right-2 text-sm px-3 py-1 rounded cursor-pointer flex items-center justify-center transition ${
+        dark
+          ? "bg-gray-700 hover:bg-gray-600 text-gray-200"
+          : "bg-gray-200 hover:bg-gray-300 text-gray-800"
+      }`}
+    >
+      {copied ?  <Check size={16} /> : <Copy size={16} />}
+    </button>
+  )}
+
+  {loading ? (
+    <p className="text-blue-500 animate-pulse mr-6 ">{loadingTexts[target]}</p>
+  ) : translated ? (
+    <p className="mr-6">{translated}</p>
+  ) : (
+    <p className="text-gray-400 italic ">{placeholderTexts[target]}</p>
+  )}
+</div>
+
+
 </div>
 
     </div>
